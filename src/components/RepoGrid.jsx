@@ -3,8 +3,8 @@ import RepoCard from './RepoCard';
 const RepoGrid = ({ repos, savedRepos = [], onToggleSave, title }) => {
   if (!repos || repos.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-gray-600 dark:text-gray-400 text-lg">
+      <div className="bg-[#0d1117] text-center py-12">
+        <p className="text-gray-400 text-lg">
           No repositories found. Try adjusting your filters.
         </p>
       </div>
@@ -12,9 +12,9 @@ const RepoGrid = ({ repos, savedRepos = [], onToggleSave, title }) => {
   }
 
   return (
-    <div>
+    <div className="bg-[#0d1117] py-8 px-4 rounded-lg">
       {title && (
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-bold text-teal-200 mb-6">
           {title}
         </h2>
       )}
@@ -33,4 +33,3 @@ const RepoGrid = ({ repos, savedRepos = [], onToggleSave, title }) => {
 };
 
 export default RepoGrid;
-

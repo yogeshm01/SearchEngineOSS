@@ -22,16 +22,14 @@ const LandingPage = () => {
   const loadRepositories = async () => {
     setLoading(true);
     try {
-      // Fetch popular and trending repos in parallel
       const [popular, trending] = await Promise.all([
         getPopularRepos(6),
         getTrendingRepos(6),
       ]);
-      
+
       setPopularRepos(popular);
       setTrendingRepos(trending);
 
-      // Fetch recommendations based on user's tech stack
       if (userData?.techStack?.length > 0) {
         const query = userData.techStack.join(' OR ');
         const recommended = await searchWithFilters(query, { minStars: 1000 });
@@ -39,8 +37,6 @@ const LandingPage = () => {
       }
     } catch (error) {
       console.error('Error loading repositories:', error);
-      // If GitHub API fails, we could fallback to mock data
-      // For now, we'll just show empty sections
     } finally {
       setLoading(false);
     }
@@ -54,26 +50,25 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#0d1117] text-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 to-primary-800 dark:from-primary-700 dark:to-primary-900 text-white py-20">
+      <section className="bg-[#0d1117] py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Discover Your Next Open Source Project
+              Find <span className="text-teal-200">Beginner-Friendly</span> Open Source Projects
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-primary-100">
-              Find healthy, beginner-friendly repositories to contribute to
+            <p className="text-lg md:text-xl mb-8 text-gray-400">
+              Go beyond simple name searches. Discover actively maintained OSS projects with good first issues, filtered by language, activity, and your tech stack.
             </p>
-            
-            {/* Search Bar */}
-            <SearchBar 
+
+            <SearchBar
               onSearch={handleSearch}
-              placeholder="Search for repositories by name, language, or topic..."
+              placeholder="Search for technologies, languages, or project types..."
               className="mb-6"
             />
-            
-            <p className="text-sm text-primary-200">
+
+            <p className="text-sm text-gray-500">
               Try searching for: React, Machine Learning, Python, Web Development
             </p>
           </div>
@@ -82,35 +77,27 @@ const LandingPage = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
-        {/* Loading State */}
-        {loading && (
+        {loading ? (
           <div className="flex items-center justify-center py-20">
             <div className="text-center">
-              <Loader2 className="animate-spin text-primary-600 dark:text-primary-400 mx-auto mb-4" size={48} />
-              <p className="text-gray-600 dark:text-gray-400">
-                Loading repositories from GitHub...
-              </p>
+              <Loader2 className="animate-spin text-teal-200 mx-auto mb-4" size={48} />
+              <p className="text-gray-400">Loading repositories from GitHub...</p>
             </div>
           </div>
-        )}
-
-        {/* Content - Only show when not loading */}
-        {!loading && (
+        ) : (
           <>
             {/* Recommended Based on Tech Stack */}
             {recommendedRepos.length > 0 && (
               <section className="mb-16">
                 <div className="flex items-center gap-3 mb-6">
-                  <Code className="text-primary-600 dark:text-primary-400" size={28} />
-                  <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                    Recommended For You
-                  </h2>
+                  <Code className="text-teal-200" size={28} />
+                  <h2 className="text-3xl font-bold">Recommended For You</h2>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 mb-6">
+                <p className="text-gray-400 mb-6">
                   Based on your tech stack: {userData?.techStack?.join(', ')}
                 </p>
-                <RepoGrid 
-                  repos={recommendedRepos} 
+                <RepoGrid
+                  repos={recommendedRepos}
                   savedRepos={userData?.savedRepos || []}
                 />
               </section>
@@ -119,16 +106,14 @@ const LandingPage = () => {
             {/* Most Popular Projects */}
             <section className="mb-16">
               <div className="flex items-center gap-3 mb-6">
-                <Star className="text-yellow-500" size={28} />
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                  Most Popular Projects
-                </h2>
+                <Star className="text-yellow-400" size={28} />
+                <h2 className="text-3xl font-bold">Most Popular Projects</h2>
               </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-gray-400 mb-6">
                 Top starred repositories on GitHub
               </p>
-              <RepoGrid 
-                repos={popularRepos} 
+              <RepoGrid
+                repos={popularRepos}
                 savedRepos={userData?.savedRepos || []}
               />
             </section>
@@ -136,16 +121,14 @@ const LandingPage = () => {
             {/* Trending Projects */}
             <section className="mb-16">
               <div className="flex items-center gap-3 mb-6">
-                <TrendingUp className="text-green-500" size={28} />
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                  Trending Recently
-                </h2>
+                <TrendingUp className="text-green-400" size={28} />
+                <h2 className="text-3xl font-bold">Trending Recently</h2>
               </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-gray-400 mb-6">
                 Newly popular repositories gaining stars
               </p>
-              <RepoGrid 
-                repos={trendingRepos} 
+              <RepoGrid
+                repos={trendingRepos}
                 savedRepos={userData?.savedRepos || []}
               />
             </section>
@@ -153,16 +136,16 @@ const LandingPage = () => {
         )}
 
         {/* Call to Action */}
-        <section className="bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-700 dark:to-primary-800 rounded-2xl p-12 text-center text-white">
+        <section className="bg-[#161b22] border border-teal-200 rounded-2xl p-12 text-center shadow-lg shadow-teal-200/20">
           <h2 className="text-3xl font-bold mb-4">
             Ready to Start Contributing?
           </h2>
-          <p className="text-xl mb-8 text-primary-100">
+          <p className="text-xl mb-8 text-gray-300">
             Create an account to save your favorite projects and get personalized recommendations
           </p>
           <button
             onClick={() => navigate('/search')}
-            className="bg-white text-primary-600 hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition-colors text-lg"
+            className="bg-transparent border border-teal-200 text-teal-200 hover:bg-teal-400 hover:text-black font-semibold py-3 px-8 rounded-lg transition-colors text-lg"
           >
             Explore All Projects
           </button>
@@ -173,4 +156,3 @@ const LandingPage = () => {
 };
 
 export default LandingPage;
-

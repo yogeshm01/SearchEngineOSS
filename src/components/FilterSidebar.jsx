@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 
-const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics }) => {
+const FilterSidebar = ({ filters, onFilterChange, languages, licenses }) => {
   const [expandedSections, setExpandedSections] = useState({
     language: true,
     license: true,
@@ -36,19 +36,21 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
   };
 
   const hasActiveFilters = () => {
-    return (filters.languages?.length > 0) ||
-           (filters.licenses?.length > 0) ||
-           filters.minStars ||
-           filters.minHealthScore ||
-           filters.hasGoodFirstIssues ||
-           filters.sortBy;
+    return (
+      (filters.languages?.length > 0) ||
+      (filters.licenses?.length > 0) ||
+      filters.minStars ||
+      filters.minHealthScore ||
+      filters.hasGoodFirstIssues ||
+      filters.sortBy
+    );
   };
 
   const FilterSection = ({ title, section, children }) => (
-    <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
+    <div className="border-b border-[#2f3a4a] pb-4">
       <button
         onClick={() => toggleSection(section)}
-        className="w-full flex items-center justify-between text-left font-semibold text-gray-900 dark:text-white mb-3"
+        className="w-full flex items-center justify-between text-left font-semibold text-white mb-3"
       >
         {title}
         {expandedSections[section] ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -58,13 +60,13 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
   );
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 h-fit sticky top-6">
+    <div className="bg-[#161b22] text-white rounded-lg shadow-lg p-6 h-fit sticky top-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white">Filters</h2>
+        <h2 className="text-xl font-bold">Filters</h2>
         {hasActiveFilters() && (
           <button
             onClick={handleClearAll}
-            className="text-sm text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1"
+            className="text-sm text-teal-400 hover:underline flex items-center gap-1"
           >
             <X size={16} />
             Clear All
@@ -74,14 +76,14 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
 
       <div className="space-y-6">
         {/* Sort By */}
-        <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+        <div className="border-b border-[#2f3a4a] pb-4">
+          <label className="block text-sm font-semibold text-white mb-2">
             Sort By
           </label>
           <select
             value={filters.sortBy || ''}
             onChange={(e) => onFilterChange({ ...filters, sortBy: e.target.value || undefined })}
-            className="input-field text-sm"
+            className="w-full bg-[#0d1117] border border-gray-700 text-sm text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
           >
             <option value="">Best Match</option>
             <option value="stars">Stars</option>
@@ -102,9 +104,9 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
                   type="checkbox"
                   checked={filters.languages?.includes(language) || false}
                   onChange={() => handleLanguageToggle(language)}
-                  className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+                  className="w-4 h-4 text-teal-500 bg-[#0d1117] border-gray-600 rounded focus:ring-teal-500"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">{language}</span>
+                <span className="text-sm text-gray-300">{language}</span>
               </label>
             ))}
           </div>
@@ -119,9 +121,9 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
                   type="checkbox"
                   checked={filters.licenses?.includes(license) || false}
                   onChange={() => handleLicenseToggle(license)}
-                  className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+                  className="w-4 h-4 text-teal-500 bg-[#0d1117] border-gray-600 rounded focus:ring-teal-500"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">{license}</span>
+                <span className="text-sm text-gray-300">{license}</span>
               </label>
             ))}
           </div>
@@ -131,18 +133,18 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
         <FilterSection title="Stars" section="stars">
           <div className="space-y-3">
             <div>
-              <label className="text-xs text-gray-600 dark:text-gray-400 mb-1 block">
-                Minimum Stars
-              </label>
+              <label className="text-xs text-gray-400 mb-1 block">Minimum Stars</label>
               <input
                 type="number"
                 value={filters.minStars || ''}
-                onChange={(e) => onFilterChange({ 
-                  ...filters, 
-                  minStars: e.target.value ? parseInt(e.target.value) : undefined 
-                })}
+                onChange={(e) =>
+                  onFilterChange({
+                    ...filters,
+                    minStars: e.target.value ? parseInt(e.target.value) : undefined
+                  })
+                }
                 placeholder="e.g., 1000"
-                className="input-field text-sm"
+                className="w-full bg-[#0d1117] border border-gray-700 text-sm text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
             <div className="space-y-2">
@@ -150,10 +152,10 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
                 <button
                   key={value}
                   onClick={() => onFilterChange({ ...filters, minStars: value })}
-                  className={`w-full text-left text-sm px-3 py-2 rounded ${
+                  className={`w-full text-left text-sm px-3 py-2 rounded transition ${
                     filters.minStars === value
-                      ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300'
-                      : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
+                      ? 'bg-teal-800/30 text-teal-400'
+                      : 'hover:bg-gray-700 text-gray-300'
                   }`}
                 >
                   {value >= 1000 ? `${value / 1000}K+` : `${value}+`} stars
@@ -174,10 +176,10 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
               <button
                 key={option.value}
                 onClick={() => onFilterChange({ ...filters, minHealthScore: option.value })}
-                className={`w-full text-left text-sm px-3 py-2 rounded ${
+                className={`w-full text-left text-sm px-3 py-2 rounded transition ${
                   filters.minHealthScore === option.value
-                    ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300'
-                    : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
+                    ? 'bg-teal-800/30 text-teal-400'
+                    : 'hover:bg-gray-700 text-gray-300'
                 }`}
               >
                 {option.label}
@@ -193,29 +195,29 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
               <input
                 type="checkbox"
                 checked={filters.hasGoodFirstIssues || false}
-                onChange={(e) => onFilterChange({ 
-                  ...filters, 
-                  hasGoodFirstIssues: e.target.checked || undefined 
-                })}
-                className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+                onChange={(e) =>
+                  onFilterChange({
+                    ...filters,
+                    hasGoodFirstIssues: e.target.checked || undefined
+                  })
+                }
+                className="w-4 h-4 text-teal-500 bg-[#0d1117] border-gray-600 rounded focus:ring-teal-500"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">
-                Has good first issues
-              </span>
+              <span className="text-sm text-gray-300">Has good first issues</span>
             </label>
             <div>
-              <label className="text-xs text-gray-600 dark:text-gray-400 mb-1 block">
-                Minimum Good First Issues
-              </label>
+              <label className="text-xs text-gray-400 mb-1 block">Minimum Good First Issues</label>
               <input
                 type="number"
                 value={filters.minGoodFirstIssues || ''}
-                onChange={(e) => onFilterChange({ 
-                  ...filters, 
-                  minGoodFirstIssues: e.target.value ? parseInt(e.target.value) : undefined 
-                })}
+                onChange={(e) =>
+                  onFilterChange({
+                    ...filters,
+                    minGoodFirstIssues: e.target.value ? parseInt(e.target.value) : undefined
+                  })
+                }
                 placeholder="e.g., 5"
-                className="input-field text-sm"
+                className="w-full bg-[#0d1117] border border-gray-700 text-sm text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
           </div>
@@ -226,4 +228,3 @@ const FilterSidebar = ({ filters, onFilterChange, languages, licenses, topics })
 };
 
 export default FilterSidebar;
-

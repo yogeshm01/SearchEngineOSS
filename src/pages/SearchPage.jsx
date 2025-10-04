@@ -20,23 +20,21 @@ const SearchPage = () => {
   const [error, setError] = useState(null);
   const [useGitHubAPI, setUseGitHubAPI] = useState(true);
 
-  // Debounce search query and filters for real-time filtering
   const debouncedQuery = useDebounce(query, 500);
   const debouncedFilters = useDebounce(filters, 500);
 
-  // Available languages and licenses for filters
-  const [languages, setLanguages] = useState(['JavaScript', 'Python', 'TypeScript', 'Go', 'Rust', 'Java', 'C++', 'Ruby', 'PHP', 'Swift']);
-  const [licenses, setLicenses] = useState(['MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause', 'ISC', 'LGPL-3.0']);
+  const [languages, setLanguages] = useState([
+    'JavaScript', 'Python', 'TypeScript', 'Go', 'Rust', 'Java', 'C++', 'Ruby', 'PHP', 'Swift'
+  ]);
+  const [licenses, setLicenses] = useState([
+    'MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause', 'ISC', 'LGPL-3.0'
+  ]);
 
-  // Sync query with URL params
   useEffect(() => {
     const q = searchParams.get('q') || '';
-    if (q !== query) {
-      setQuery(q);
-    }
+    if (q !== query) setQuery(q);
   }, [searchParams]);
 
-  // Perform search when debounced values change
   useEffect(() => {
     performSearch(debouncedQuery, debouncedFilters);
   }, [debouncedQuery, debouncedFilters, useGitHubAPI]);
@@ -47,16 +45,13 @@ const SearchPage = () => {
 
     try {
       if (useGitHubAPI) {
-        // Use GitHub API for real-time data
         const searchResults = await searchWithFilters(searchQuery, searchFilters);
         setResults(searchResults);
       } else {
-        // Fallback to mock data (if needed for development)
         const { mockRepos } = await import('../data/mockRepos');
         const searchResults = searchRepos(mockRepos, searchQuery, searchFilters);
         setResults(searchResults);
-        
-        // Update filter options from mock data
+
         setLanguages(getUniqueLanguages(mockRepos));
         setLicenses(getUniqueLicenses(mockRepos));
       }
@@ -83,28 +78,28 @@ const SearchPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#0d1117] text-white">
       {/* Search Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 py-6">
+      <div className="bg-[#161b22] border-b border-[#2f3a4a] py-6">
         <div className="container mx-auto px-4">
-          <SearchBar 
+          <SearchBar
             onSearch={handleSearch}
             placeholder="Search repositories on GitHub..."
           />
-          
+
           <div className="flex items-center justify-between mt-4">
             {/* Mobile Filter Toggle */}
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="md:hidden flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold"
+              className="md:hidden flex items-center gap-2 text-teal-400 font-semibold"
             >
               <SlidersHorizontal size={20} />
               {showFilters ? 'Hide Filters' : 'Show Filters'}
             </button>
-            
-            {/* API Toggle (for development) */}
+
+            {/* API Toggle */}
             <div className="flex items-center gap-2 text-sm">
-              <label className="flex items-center gap-2 cursor-pointer text-gray-600 dark:text-gray-400">
+              <label className="flex items-center gap-2 cursor-pointer text-gray-400">
                 <input
                   type="checkbox"
                   checked={useGitHubAPI}
@@ -135,33 +130,33 @@ const SearchPage = () => {
           <main className="flex-1">
             <div className="mb-6">
               <div className="flex items-center justify-between mb-2">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-2xl font-bold">
                   {query ? `Search results for "${query}"` : 'Discover Repositories'}
                 </h1>
                 {loading && (
-                  <Loader2 className="animate-spin text-primary-600 dark:text-primary-400" size={24} />
+                  <Loader2 className="animate-spin text-teal-400" size={24} />
                 )}
               </div>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-gray-400">
                 {loading ? 'Searching...' : `Found ${results.length} ${results.length === 1 ? 'repository' : 'repositories'}`}
               </p>
             </div>
 
             {/* Error Message */}
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
+              <div className="bg-red-900/20 border border-red-800 rounded-lg p-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" size={20} />
+                  <AlertCircle className="text-red-400 flex-shrink-0 mt-0.5" size={20} />
                   <div>
-                    <h3 className="text-red-800 dark:text-red-300 font-semibold mb-1">
+                    <h3 className="text-red-300 font-semibold mb-1">
                       Error Loading Repositories
                     </h3>
-                    <p className="text-red-700 dark:text-red-400 text-sm">
+                    <p className="text-red-400 text-sm">
                       {error}
                     </p>
                     <button
                       onClick={() => performSearch(query, filters)}
-                      className="mt-2 text-sm text-red-600 dark:text-red-400 hover:underline"
+                      className="mt-2 text-sm text-red-400 hover:underline"
                     >
                       Try again
                     </button>
@@ -172,7 +167,7 @@ const SearchPage = () => {
 
             {/* Results Grid */}
             {!loading && !error && (
-              <RepoGrid 
+              <RepoGrid
                 repos={results}
                 savedRepos={userData?.savedRepos || []}
               />
@@ -182,8 +177,8 @@ const SearchPage = () => {
             {loading && results.length === 0 && (
               <div className="flex items-center justify-center py-20">
                 <div className="text-center">
-                  <Loader2 className="animate-spin text-primary-600 dark:text-primary-400 mx-auto mb-4" size={48} />
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <Loader2 className="animate-spin text-teal-400 mx-auto mb-4" size={48} />
+                  <p className="text-gray-400">
                     Searching GitHub repositories...
                   </p>
                 </div>
@@ -197,4 +192,3 @@ const SearchPage = () => {
 };
 
 export default SearchPage;
-
